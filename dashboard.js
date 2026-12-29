@@ -39,19 +39,8 @@
       new Date(s.timestamp * 1000).toISOString().slice(0, 10)));
   }).catch((e) => ($("lc-stats").textContent = "Could not load: " + e.message));
 
-  let page = 1;
-  function commits() {
-    $("gh-more").hidden = true;
-    get(`/api/github?page=${page}`).then((d) => {
-      if (page === 1) {
-        $("gh-stats").textContent = `${d.total} public commits, ${d.contributions} contributions in the past year`;
-        calendar($("gh-cal"), d.days, "contributions");
-      }
-      d.commits.forEach((c) => row($("gh-list"), c.message, c.url, `${c.repo}, ${c.date}`));
-      $("gh-more").hidden = page >= 10 || page * 100 >= d.total;
-      page++;
-    }).catch((e) => ($("gh-stats").textContent = "Could not load: " + e.message));
-  }
-  $("gh-more").addEventListener("click", commits);
-  commits();
+  get("/api/github").then((d) => {
+    $("gh-stats").textContent = `${d.contributions} contributions in the past year`;
+    calendar($("gh-cal"), d.days, "contributions");
+  }).catch((e) => ($("gh-stats").textContent = "Could not load: " + e.message));
 })();
