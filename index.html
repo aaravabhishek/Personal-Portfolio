@@ -6,6 +6,7 @@
     <title>Aarav's Portfolio</title>
     <link rel="icon" href="/portfolio/Screenshot 2025-12-03 at 1.40.28 PM.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 </head>
@@ -341,6 +342,25 @@
 
 
 
+  <section class="dash" id="activity">
+    <h2>Coding activity</h2>
+    <article>
+      <h3>LeetCode</h3>
+      <p id="lc-stats">Loading…</p>
+      <div class="dash-cal" id="lc-cal"></div>
+      <h4>Recently solved</h4>
+      <ul id="lc-list"></ul>
+    </article>
+    <article>
+      <h3>GitHub</h3>
+      <p id="gh-stats">Loading…</p>
+      <div class="dash-cal" id="gh-cal"></div>
+      <h4>Commits</h4>
+      <ul id="gh-list"></ul>
+      <button id="gh-more" hidden>Load more commits</button>
+    </article>
+  </section>
+
   <section class="projects">
     <h2 class="projects-title">Projects</h2>
     
@@ -428,5 +448,6 @@
 
 
     <script href="/portfolio/script.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 </html>
