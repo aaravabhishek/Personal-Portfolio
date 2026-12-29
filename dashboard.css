@@ -13,4 +13,3 @@
 .dash a { color: #7fd4ff; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
 .dash a:hover, .dash a:focus-visible { text-decoration: underline; }
 .dash small { color: #aaa; white-space: nowrap; }
-.dash button { margin-top: 16px; padding: 8px 18px; font-size: 14px; }
