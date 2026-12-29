@@ -1,0 +1,16 @@
+.dash { background: #1c1f22; color: #edebeb; padding: 80px 5%; }
+.dash > h2 { font-size: 3rem; text-align: center; margin-bottom: 48px; }
+.dash article { max-width: 880px; margin: 0 auto 64px; }
+.dash-cal { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px);
+  grid-auto-columns: 11px; gap: 3px; overflow-x: auto; margin: 16px 0; padding-bottom: 8px; }
+.dash-cal i { background: #33383d; border-radius: 2px; }
+.dash-cal i[data-level="1"] { background: #0b4a6b; }
+.dash-cal i[data-level="2"] { background: #08709f; }
+.dash-cal i[data-level="3"] { background: #0296dc; }
+.dash-cal i[data-level="4"] { background: #7fd4ff; }
+.dash ul { list-style: none; max-height: 320px; overflow-y: auto; }
+.dash li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #33383d; }
+.dash a { color: #7fd4ff; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+.dash a:hover, .dash a:focus-visible { text-decoration: underline; }
+.dash small { color: #aaa; white-space: nowrap; }
+.dash button { margin-top: 16px; padding: 8px 18px; font-size: 14px; }
