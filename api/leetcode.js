@@ -1,6 +1,5 @@
 module.exports = async (req, res) => {
-  const username = process.env.LEETCODE_USERNAME;
-  if (!username) return res.status(500).json({ error: "Set LEETCODE_USERNAME in Vercel" });
+  const username = "aaravabhishek";
   const query = `query($username:String!){
     matchedUser(username:$username){
       submitStats{ totalSubmissionNum{difficulty submissions} acSubmissionNum{difficulty count} }
@@ -20,7 +19,7 @@ module.exports = async (req, res) => {
     const days = {};
     for (const [t, n] of Object.entries(JSON.parse(u.submissionCalendar)))
       days[new Date(t * 1000).toISOString().slice(0, 10)] = n;
-    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate");
+    res.setHeader("Cache-Control", "s-maxage=300");
     res.json({
       submissions: all(u.submitStats.totalSubmissionNum).submissions,
       solved: all(u.submitStats.acSubmissionNum).count,
